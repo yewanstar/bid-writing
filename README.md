@@ -4,7 +4,7 @@
 
 # 招标条款有没有漏答？
 
-这个 Skill 帮你编写和审查中文技术标。它把招标原文、产品资料和 Word 底稿放在一起核对，让每项承诺都能找到对应的小节和依据。
+把招标文件、产品资料和最新的 Word 底稿放在一起，逐项核对**哪条没答，哪句承诺超出了现有依据**。需要续写时，助手会沿用原稿的标题编号和版式，只改指定章节，另存新稿。
 
 ## 能查看记录，就能配置阈值吗？
 
@@ -12,7 +12,7 @@
 
 假设手册第 4 页只展示了告警列表。此时若直接写“平台支持告警管理”，两个动作就混在了一起。
 
-| 拆出的要求 | 手头的依据 | 审查结果 |
+| 要求 | 依据 | 结论 |
 | --- | --- | --- |
 | 查看告警记录 | 手册第 4 页有记录列表 | 可描述已展示的查看操作 |
 | 管理员配置阈值 | 只有列表截图 | 缺少角色权限和配置依据，不能据此承诺 |
@@ -25,7 +25,7 @@
 
 ## 开始使用
 
-用 [Skills CLI](https://github.com/vercel-labs/skills)（Node.js 22.20+）安装，或让能读取文档的助手打开完整仓库中的 [SKILL.md](SKILL.md)。
+在 Codex 项目目录里运行下面的 [Skills CLI](https://github.com/vercel-labs/skills) 命令（Node.js 22.20+）。其他助手可以直接读完整仓库里的 [SKILL.md](SKILL.md)，再按示例描述任务。
 
 ```sh
 npx skills add yewanstar/bid-writing -a codex
@@ -60,7 +60,7 @@ npx skills add yewanstar/bid-writing -a codex
 
 [材料准备](references/usage.md) · [底稿排版](references/layout.md) · [图示检查](references/diagram-quality.md) · [工具和公开范围](PORTABILITY.md)
 
-公开版包含方法和通用案例。文档读写、WPS 分页和原生验收需要使用者自己的工具。客户底稿、人员、报价及证明材料由项目方提供。
+有指定投标格式时，以招标文件和项目模板为准。准备自己的底稿和证明材料，并确保助手能读写 Word。核对实际分页和版式需要 WPS。
 
 ---
 
