@@ -1,25 +1,67 @@
-# 中文标书编制
+![标书编制 · Bid Writing](docs/cover.png)
 
-按招标原文逐项响应，把产品事实、实施机制和证明材料对应起来。
+[English](docs/english.md) · [条款](references/requirements.md) · [图例](examples/README.md) · [上手](#开始使用) · [SKILL.md](SKILL.md)
 
-保留底稿、标题编号和真实图文；正式正文与内部核对说明分开。
+# 招标条款有没有漏答？
 
-![用途与案例](examples/images/需求管理流程.png)
+这个 Skill 帮你编写和审查中文技术标。它把招标原文、产品资料和 Word 底稿放在一起核对，让每项承诺都能找到对应的小节和依据。
 
-## 看案例
+## 能查看记录，就能配置阈值吗？
 
-[图片、文字说明和使用指令](examples/README.md)。每个例子说明其来源性质，真实产物预览和方法演示分别标注。
+> **虚构条款 3.2**　平台应支持查看告警记录，并允许管理员配置告警阈值。
 
-## 使用
+假设手册第 4 页只展示了告警列表。此时若直接写“平台支持告警管理”，两个动作就混在了一起。
 
-将本仓库完整下载到当前 AI 工具支持的 Skill 目录，读取 [SKILL.md](SKILL.md)。Codex 常见目录为 `~/.codex/skills/bid-writing`；安装位置按自己的工具配置选择。
+| 拆出的要求 | 手头的依据 | 审查结果 |
+| --- | --- | --- |
+| 查看告警记录 | 手册第 4 页有记录列表 | 可描述已展示的查看操作 |
+| 管理员配置阈值 | 只有列表截图 | 缺少角色权限和配置依据，不能据此承诺 |
 
-```text
-请使用 $bid-writing，根据我提供的材料完成任务。
-沿用我指定的范围和模板，输出新文件；缺少业务事实时不要编造。
+**可以写进正文的部分**　平台支持查看告警记录。用户打开告警列表后，可逐条查看已有记录。
+
+**留在同版内部说明里的问题**　请核对管理员能否修改阈值，并补充配置界面或操作手册。第 3.2 条仍有一项未核实。
+
+如果招标文件要求提交偏离表，已确认的实际偏离仍须按规定填写。内部说明不能代替正式响应。
+
+## 开始使用
+
+用 [Skills CLI](https://github.com/vercel-labs/skills)（Node.js 22.20+）安装，或让能读取文档的助手打开完整仓库中的 [SKILL.md](SKILL.md)。
+
+```sh
+npx skills add yewanstar/bid-writing -a codex
 ```
 
+**只检查，不改稿。** 附上招标文件、适用标段、最新底稿和产品资料。
 
-## 分享内容
+```text
+用 $bid-writing 审查第二标段技术响应。
+不改原稿。
+逐项列出原文和位置、响应章节、产品依据。
+标出漏答的动作和被扩大的承诺。
+检查表格和正文中互相矛盾的数字。
+```
 
-核心流程见 [SKILL.md](SKILL.md)，环境适配和脱敏范围见 [PORTABILITY.md](PORTABILITY.md)。本仓库保留该 Skill 的特点，不携带客户合同、人员资料、企业品牌包或本机运行环境。
+**在现有 Word 上续写。** 把示例章号换成底稿中的实际位置。
+
+```text
+用 $bid-writing 只补写第 4.2 节。
+保留标题编号、字体、截图和其他章节。
+按招标顺序写清每项怎么实现、如何核验。
+另存新稿。
+待补证明放进同版《内部说明.txt》。
+按招标规定保留正式声明和偏离。
+```
+
+## 图里也要答到例外情况
+
+![需求管理流程，评审未通过返回分析澄清，测试未通过进入问题修复](examples/images/需求管理流程.png)
+
+只画顺利通过的步骤，读者就看不到问题由谁处理、从哪里重新开始。[这份流程图案例](examples/README.md)给出了两条不同的返回路径，并附一段可以对照的实施文字。
+
+[材料准备](references/usage.md) · [底稿排版](references/layout.md) · [图示检查](references/diagram-quality.md) · [工具和公开范围](PORTABILITY.md)
+
+公开版包含方法和通用案例。文档读写、WPS 分页和原生验收需要使用者自己的工具。客户底稿、人员、报价及证明材料由项目方提供。
+
+---
+
+**Yewanstar**　[旅行网站](https://github.com/yewanstar/travel-site-kit) · [客户汇报](https://github.com/yewanstar/client-ppt-workflow) · [PPT 还原](https://github.com/yewanstar/ppt-image-hybrid-rebuild) · **标书编制** · [文档检索](https://github.com/yewanstar/read-local-documents) · [阅读室](https://github.com/yewanstar/reading-journal-workflow)
